@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+<header>
+    <h1>Отзывы о путешествиях</h1>
+    <p>Поделитесь впечатлениями об Италии</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="cities.html">Города</a>
+    <a href="travel.html">Советы туристам</a>
+    <a href="places.html">Достопримечательности</a>
+    <a href="forms.html" class="active">Отзывы</a>
+    <a href="student.html">О студенте</a>
+</nav>
+
+<main>
+    <h2>Оставить отзыв</h2>
+
+    <form onsubmit="sendForm(event)">
+
+        <p>Ваше имя:</p>
+        <input type="text" name="name">
+
+        <p>Ваш возраст:</p>
+        <input type="number" name="age">
+
+        <p>Какой город вам понравился больше всего?</p>
+
+        <input type="radio" name="city" value="Рим">
+        Рим
+
+        <input type="radio" name="city" value="Венеция">
+        Венеция
+
+        <input type="radio" name="city" value="Флоренция">
+        Флоренция
+
+        <input type="radio" name="city" value="Милан">
+        Милан
+
+        <p>Ваш отзыв:</p>
+        <textarea name="comment" rows="4"></textarea>
+
+        <br><br>
+
+        <input type="submit" value="Отправить">
+
+    </form>
+
+    <p><a href="#top">Вернуться наверх</a></p>
+</main>
+
+<footer>
+    <p>Путешествия по Италии © 2026</p>
+</footer>
+
+<script>
+function sendForm(event) {
+    event.preventDefault();
+
+    let name = document.querySelector('[name="name"]').value;
+    let age = document.querySelector('[name="age"]').value;
+
+    let city = document.querySelector('[name="city"]:checked');
+    let comment = document.querySelector('[name="comment"]').value;
+
+    let text = "Имя: " + name +
+               " Возраст: " + age +
+               " Город: " + (city ? city.value : "не выбран") +
+               " Отзыв: " + comment;
+
+    window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(text);
+}
+</script>
+
+</body>
+</html>

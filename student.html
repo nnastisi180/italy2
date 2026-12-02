@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О студенте</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+<header>
+    <h1>О студенте</h1>
+    <p>Информация об образовательной программе и её участниках</p>
+</header>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="cities.html">Города</a>
+    <a href="travel.html">Советы туристам</a>
+    <a href="places.html">Достопримечательности</a>
+    <a href="forms.html">Отзывы</a>
+    <a href="student.html" class="active">О студенте</a>
+</nav>
+
+<main>
+
+    <h2>Образовательная программа</h2>
+    <div id="program"></div>
+
+    <h2>Участники образовательной программы</h2>
+
+    <div class="people-container">
+
+        <section class="person-card">
+            <h3>Студент</h3>
+            <div id="student"></div>
+        </section>
+
+        <section class="person-card">
+            <h3>Руководитель программы</h3>
+            <div id="supervisor"></div>
+        </section>
+
+        <section class="person-card">
+            <h3>Менеджер программы</h3>
+            <div id="manager"></div>
+        </section>
+
+    </div>
+
+<p><a href="#top">Вернуться наверх</a></p>
+
+</main>
+
+<footer>
+    <p>Путешествия по Италии © 2026</p>
+</footer>
+
+<script>
+
+fetch("data/student.json")
+    .then(response => response.json())
+    .then(data => {
+
+        // Информация об образовательной программе
+        document.getElementById("program").innerHTML =
+            "<h3>" + data.program.name + "</h3>" +
+            "<p>" + data.program.description + "</p>" +
+            '<p><a href="' + data.program.website + '">Сайт образовательной программы</a></p>';
+
+
+        // Информация о студенте
+        document.getElementById("student").innerHTML =
+            '<img src="' + data.student.photo + '" alt="Фото студента">' +
+            "<p><strong>ФИО:</strong> " + data.student.name + "</p>" +
+            '<p><strong>Email:</strong> <a href="mailto:' + data.student.email + '">' + data.student.email + "</a></p>" +
+            '<p><a href="' + data.student.coursework1 + '">Первая лабораторная работа</a></p>' +
+            '<p><a href="' + data.student.coursework2 + '">Вторая лабораторная работа</a></p>';
+
+
+        // Информация о руководителе
+        document.getElementById("supervisor").innerHTML =
+            '<img src="' + data.supervisor.photo + '" alt="Фото руководителя">' +
+            "<p><strong>ФИО:</strong> " + data.supervisor.name + "</p>" +
+            '<p><strong>Email:</strong> <a href="mailto:' + data.supervisor.email + '">' + data.supervisor.email + "</a></p>" +
+            '<p><a href="' + data.supervisor.page + '">Страница руководителя</a></p>';
+
+
+        // Информация о менеджере
+        document.getElementById("manager").innerHTML =
+            '<img src="' + data.manager.photo + '" alt="Фото менеджера">' +
+            "<p><strong>ФИО:</strong> " + data.manager.name + "</p>" +
+            '<p><strong>Email:</strong> <a href="mailto:' + data.manager.email + '">' + data.manager.email + "</a></p>" +
+            '<p><a href="' + data.manager.page + '">Страница менеджера</a></p>';
+
+    });
+
+</script>
+
+</body>
+</html>
