@@ -1,0 +1,30 @@
+
+{
+    "program": {
+        "name": "Мировая экономика",
+        "description": "Программа НИУ ВШЭ готовит специалистов в области мировой экономики. Студенты изучают экономическую теорию, международную торговлю и процессы, происходящие в мировой экономике.",
+        "website": "https://www.hse.ru/ba/we/"
+    },
+
+    "student": {
+        "name": "Петрунина Анастасия Андреевна",
+        "email": "anaandpetrunina@edu.hse.ru",
+        "photo": "images/student.jpg",
+        "coursework1": "https://github.com/nnastisi180/italy",
+        "coursework2": "https://github.com/nnastisi180/italy2"
+    },
+
+    "supervisor": {
+        "name": "Щербакова Алина Вячеславовна",
+        "email": "ashcherbakova@hse.ru",
+        "photo": "images/supervisor.jpg",
+        "page": "https://www.hse.ru/staff/ashcherbakova"
+    },
+
+    "manager": {
+        "name": "Заяц Елена Игоревна",
+        "email": "ezayats@hse.ru",
+        "photo": "images/manager.jpg",
+        "page": "https://www.hse.ru/staff/ezayats/"
+    }
+}
